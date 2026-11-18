@@ -279,7 +279,11 @@ section{position:relative;padding:clamp(88px,12vh,148px) clamp(18px,5vw,60px);sc
 .fab button:hover{color:var(--white);border-color:var(--ice);transform:translateY(-2px)}
 .fab .ic{width:20px;height:20px}
 #btnMusic.playing{border-color:var(--ice);color:var(--white);animation:pulse 2.4s ease-out infinite}
-#btnMusic.playing .ic{animation:spin 6s linear infinite}
+#btnMusic{position:relative}
+#btnMusic .tip{position:absolute;right:60px;top:50%;transform:translateY(-50%);white-space:nowrap;pointer-events:none;
+  font:600 15px var(--sans);letter-spacing:.14em;color:var(--white);background:rgba(10,42,94,.94);border:1px solid var(--ice);border-radius:999px;padding:7px 16px;
+  opacity:0;transition:opacity .3s}
+#btnMusic:hover .tip,#btnMusic:focus-visible .tip,#btnMusic.hint .tip{opacity:1}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(127,182,232,.45)}100%{box-shadow:0 0 0 16px rgba(127,182,232,0)}}
 @keyframes spin{to{transform:rotate(360deg)}}
 
@@ -335,6 +339,21 @@ html[data-lang="en"] .zh-date{display:none}
 html[data-lang="en"] .event,html[data-lang="en"] .theme{letter-spacing:.06em;text-indent:.06em}
 body.is-over .cd,body.is-over #rsvp .qr-frame,body.is-over #rsvp .rsvp-note{display:none}
 body.is-over #countdown .cd-done{display:block}
+
+.card .pic,.tl-card .pic{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:10px;border:1px solid var(--hair)}
+.card .pic{margin-bottom:18px}
+iframe.pic{border:1px solid var(--hair);background:var(--card)}
+.card{padding-top:clamp(14px,1.6vw,18px)}
+.card .v .nw{display:inline-block}
+.map-btn{position:relative;display:inline-flex;align-items:center;gap:8px;margin-top:16px;font:600 clamp(15px,1.4vw,18px) var(--sans);letter-spacing:.1em;color:var(--night);background:var(--cold);border-radius:999px;padding:10px 22px;text-decoration:none;transition:background .3s,transform .3s}
+.map-btn:hover{background:var(--white);transform:translateY(-2px)}
+.tl-card{flex-wrap:wrap}
+.tl-card .pic{flex:0 0 100%;order:-1;margin-bottom:6px}
+.chair{display:flex;flex-direction:column;align-items:center;gap:16px;margin-top:clamp(40px,7vh,72px)}
+.chair img{width:clamp(150px,18vw,210px);aspect-ratio:1/1;object-fit:cover;object-position:50% 22%;border-radius:50%;border:2px solid var(--silver);box-shadow:0 0 0 7px rgba(127,182,232,.16),0 0 50px rgba(127,182,232,.5)}
+.chair .role{font-family:var(--serif);font-weight:600;color:var(--ice);font-size:clamp(16px,1.6vw,20px);letter-spacing:.42em;text-indent:.42em}
+.chair .cn{font-family:var(--serif);font-weight:700;color:var(--white);font-size:clamp(22px,2.6vw,32px);letter-spacing:.3em;text-indent:.3em}
+.fin-sign{margin-top:clamp(24px,4vh,40px)}
 </style>
 
 <noscript><style>
@@ -355,6 +374,9 @@ body.is-over #countdown .cd-done{display:block}
     </symbol>
     <symbol id="star4" viewBox="0 0 24 24">
       <path fill="currentColor" d="M12 1l2.1 8.9L23 12l-8.9 2.1L12 23l-2.1-8.9L1 12l8.9-2.1z"/>
+    </symbol>
+    <symbol id="note" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M9 18V5l10-2v13"/><circle cx="6.5" cy="18" r="2.5" fill="currentColor"/><circle cx="16.5" cy="16" r="2.5" fill="currentColor"/>
     </symbol>
     <symbol id="up" viewBox="0 0 24 24">
       <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M6 14.5l6-6 6 6"/>
@@ -453,18 +475,22 @@ body.is-over #countdown .cd-done{display:block}
       <div class="info-cards">
         <div class="card rise" style="--d:.05s">
           <svg class="flake-sm" aria-hidden="true"><use href="#flake"/></svg>
+          <img class="pic" src="images/date.webp" width="1000" height="667" loading="lazy" alt="冬日雪花桌曆">
           <span class="k">DATE</span>
           <p class="v">115年12月13日(日)</p>
         </div>
         <div class="card rise" style="--d:.17s">
           <svg class="flake-sm" aria-hidden="true"><use href="#flake"/></svg>
+          <img class="pic" src="images/venue.webp" width="1000" height="667" loading="lazy" alt="藍白冬日風格的婚宴會場">
           <span class="k">VENUE</span>
-          <p class="v">府城滿園婚宴會館 三樓</p>
+          <p class="v"><span class="nw">府城滿園婚宴會館</span> <span class="nw">三樓</span></p>
         </div>
         <div class="card rise" style="--d:.29s">
           <svg class="flake-sm" aria-hidden="true"><use href="#flake"/></svg>
+          <iframe class="pic map" title="會場地圖" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=%E5%BA%9C%E5%9F%8E%E6%BB%BF%E5%9C%92%E5%A9%9A%E5%AE%B4%E6%9C%83%E9%A4%A8+%E8%87%BA%E5%8D%97%E5%B8%82%E6%B0%B8%E5%BA%B7%E5%8D%80%E4%B8%AD%E6%AD%A3%E5%8C%97%E8%B7%AF403%E8%99%9F&amp;output=embed"></iframe>
           <span class="k">ADDRESS</span>
           <p class="v addr">臺南市永康區中正北路 403 號</p>
+          <a class="map-btn" id="mapBtn" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E5%BA%9C%E5%9F%8E%E6%BB%BF%E5%9C%92%E5%A9%9A%E5%AE%B4%E6%9C%83%E9%A4%A8+%E8%87%BA%E5%8D%97%E5%B8%82%E6%B0%B8%E5%BA%B7%E5%8D%80%E4%B8%AD%E6%AD%A3%E5%8C%97%E8%B7%AF403%E8%99%9F" target="_blank" rel="noopener">查看路線・Google Maps</a>
         </div>
       </div>
     </div>
@@ -486,6 +512,7 @@ body.is-over #countdown .cd-done{display:block}
           <span class="tl-node" aria-hidden="true"><svg class="ic"><use href="#flake"/></svg></span>
           <div class="tl-card">
             <div class="tl-time">14:40 – 15:20</div>
+            <img class="pic" src="images/flow1.webp" width="1000" height="667" loading="lazy" alt="報到接待桌">
             <p class="tl-text">校友會員報到（請記得報到場到身份證領取會員證）</p>
           </div>
         </article>
@@ -494,6 +521,7 @@ body.is-over #countdown .cd-done{display:block}
           <span class="tl-node" aria-hidden="true"><svg class="ic"><use href="#flake"/></svg></span>
           <div class="tl-card">
             <div class="tl-time">15:30 – 18:00</div>
+            <img class="pic" src="images/flow2.webp" width="1000" height="667" loading="lazy" alt="會員大會會場與投票箱">
             <p class="tl-text">會員大會暨理監事選舉（請攜帶身分證件及印章）</p>
           </div>
         </article>
@@ -502,6 +530,7 @@ body.is-over #countdown .cd-done{display:block}
           <span class="tl-node" aria-hidden="true"><svg class="ic"><use href="#flake"/></svg></span>
           <div class="tl-card">
             <div class="tl-time">18:00 – 18:30</div>
+            <img class="pic" src="images/flow3.webp" width="1000" height="667" loading="lazy" alt="嘉賓迎賓桌">
             <p class="tl-text">贊助學員 &amp; 師長嘉賓各系報到</p>
           </div>
         </article>
@@ -510,6 +539,7 @@ body.is-over #countdown .cd-done{display:block}
           <span class="tl-node" aria-hidden="true"><svg class="ic"><use href="#flake"/></svg></span>
           <div class="tl-card">
             <div class="tl-time">18:30 – 21:00</div>
+            <img class="pic" src="images/flow4.webp" width="1000" height="667" loading="lazy" alt="聖誕樹與抽獎滾籠">
             <p class="tl-text">聖誕聯誼晚餐、抽獎活動、交換禮物（自由參加）</p>
           </div>
         </article>
@@ -518,6 +548,7 @@ body.is-over #countdown .cd-done{display:block}
           <span class="tl-node" aria-hidden="true"><svg class="ic"><use href="#flake"/></svg></span>
           <div class="tl-card">
             <div class="tl-time">21:00 – 21:30</div>
+            <img class="pic" src="images/flow5.webp" width="1000" height="667" loading="lazy" alt="黃昏窗前合照剪影">
             <p class="tl-text">尾聲夕陽（感恩與祝福、拍攝大合照）</p>
           </div>
         </article>
@@ -568,6 +599,10 @@ body.is-over #countdown .cd-done{display:block}
         <svg class="spark s3" aria-hidden="true"><use href="#star4"/></svg>
       </p>
       <svg class="fin-flake" aria-hidden="true"><use href="#flake"/></svg>
+      <figure class="chair rise">
+        <img src="images/chair.jpg" width="420" height="420" loading="lazy" alt="理事長 邱慧婷">
+        <figcaption><span class="role" id="chairRole">理事長</span><br><span class="cn" id="chairName">邱慧婷</span></figcaption>
+      </figure>
       <div class="fin-sign">
         <p class="sign-org rise" style="--d:.14s">臺南市台南應用科技大學校友會</p>
         <p class="sign-name rise" style="--d:.26s">理事長 邱慧婷 暨全體理監事 敬邀</p>
@@ -577,8 +612,9 @@ body.is-over #countdown .cd-done{display:block}
 </main>
 
 <div class="fab">
-  <button id="btnMusic" aria-pressed="false" aria-label="開啟背景音樂">
-    <svg class="ic"><use href="#flake"/></svg>
+  <button id="btnMusic" aria-pressed="false" aria-label="播放音樂">
+    <svg class="ic"><use href="#note"/></svg>
+    <span class="tip" id="musicTip">播放音樂</span>
   </button>
   <button id="btnTop" aria-label="回到頂部">
     <svg class="ic"><use href="#up"/></svg>
@@ -846,12 +882,16 @@ body.is-over #countdown .cd-done{display:block}
       }
     }, 50);
   }
+  function setTip(){ var en=document.documentElement.getAttribute("data-lang")==="en"; document.getElementById("musicTip").textContent = playing ? (en?"Pause music":"關閉音樂") : (en?"Play music":"播放音樂"); btnMusic.classList.remove("hint"); }
+  window.__setMusicTip = setTip;
+  setTimeout(function(){ if(!playing) btnMusic.classList.add("hint"); }, 3800);
+  setTimeout(function(){ btnMusic.classList.remove("hint"); }, 9800);
   btnMusic.addEventListener("click", function(){
     if(!playing){
       playing = true;
       btnMusic.classList.add("playing");
       btnMusic.setAttribute("aria-pressed","true");
-      btnMusic.setAttribute("aria-label","關閉背景音樂");
+      btnMusic.setAttribute("aria-label","關閉音樂"); setTip();
       audio.volume = 0;
       var p = audio.play();
       if(p && p.catch){ p.catch(function(){ playing=false; btnMusic.classList.remove("playing"); btnMusic.setAttribute("aria-pressed","false"); }); }
@@ -860,7 +900,7 @@ body.is-over #countdown .cd-done{display:block}
       playing = false;
       btnMusic.classList.remove("playing");
       btnMusic.setAttribute("aria-pressed","false");
-      btnMusic.setAttribute("aria-label","開啟背景音樂");
+      btnMusic.setAttribute("aria-label","播放音樂"); setTip();
       fadeTo(0, function(){ audio.pause(); });
     }
   });
@@ -894,25 +934,26 @@ body.is-over #countdown .cd-done{display:block}
     "#rsvp figcaption":"Online RSVP form",
     ".rsvp-note":"Alumni, please scan to register",
     ".sign-org":"Tainan Alumni Association, Tainan University of Technology",
-    ".sign-name":"President Hui-Ting Chiu and all directors & supervisors"
+    ".sign-name":"President Hui-Ting Chiu and all directors & supervisors",
+    map:"Directions · Google Maps", chairName:"Hui-Ting Chiu", chairRole:"PRESIDENT"
   };
   var END=new Date("2026-12-14T00:00:00+08:00").getTime();
   var T0=new Date("2026-12-13T14:40:00+08:00").getTime();
   var store=new Map(), over=Date.now()>=END, lang="zh";
   function Q(sel){return Array.prototype.slice.call(document.querySelectorAll(sel));}
-  function put(el,txt){ if(!el) return; if(!store.has(el)) store.set(el,el.textContent); el.textContent=txt; }
-  function restore(){ store.forEach(function(v,el){ el.textContent=v; }); }
+  function put(el,txt){ if(!el) return; if(!store.has(el)) store.set(el,el.innerHTML); el.textContent=txt; }
+  function restore(){ store.forEach(function(v,el){ el.innerHTML=v; }); }
   function tie(){ /* 最後 3 個字綁在一起，不讓最後一行只剩孤字 */
     Q(".tl-text,.v,.rsvp-lead,.sign-name,.rsvp-note").forEach(function(el){
-      if(el.querySelector(".nw")||el.children.length) return;
+      if(el.children.length) return;
       var t=el.textContent; if(lang!=="zh"||t.length<8) return;
       el.innerHTML=""; el.appendChild(document.createTextNode(t.slice(0,-3)));
-      var sp=document.createElement("span"); sp.className="nw"; sp.textContent=t.slice(-3); el.appendChild(sp);
+      var sp=document.createElement("span"); sp.className="nw tie"; sp.textContent=t.slice(-3); el.appendChild(sp);
     });
   }
   function apply(){
     restore();
-    Q(".nw").forEach(function(sp){ var el=sp.parentNode; el.textContent=el.textContent; });
+    Q(".tie").forEach(function(sp){ var el=sp.parentNode; el.textContent=el.textContent; });
     document.documentElement.setAttribute("data-lang",lang);
     document.documentElement.lang = lang==="en" ? "en" : "zh-Hant";
     document.getElementById("btnLang").textContent = lang==="en" ? "中文" : "EN";
@@ -920,6 +961,7 @@ body.is-over #countdown .cd-done{display:block}
       Q(".nav-links a").forEach(function(a,i){ put(a,EN.nav[i]); });
       [".theme",".event",".date-row .t",".host","#countdown .sec-title","#process .sec-title",".rsvp-lead","#rsvp figcaption",".rsvp-note",".sign-org",".sign-name"].forEach(function(k){ put(document.querySelector(k),EN[k]); });
       Q(".cd-label").forEach(function(e,i){ put(e,EN.labels[i]); });
+      put(document.getElementById("mapBtn"),EN.map); put(document.getElementById("chairName"),EN.chairName); put(document.getElementById("chairRole"),EN.chairRole);
       Q(".info-cards .v").forEach(function(e,i){ put(e,EN.venue[i]); });
       Q(".tl-text").forEach(function(e,i){ put(e,EN.tl[i]); });
       document.title="2026 Members' Assembly & Christmas Banquet | Tainan Alumni Association, Tainan University of Technology";
@@ -932,6 +974,7 @@ body.is-over #countdown .cd-done{display:block}
       put(document.querySelector(".rsvp-lead"), lang==="en"?"Registration is now closed":"報名已結束");
     }
     tie();
+    if(window.__setMusicTip) window.__setMusicTip();
   }
   function detect(){
     var l=((navigator.languages&&navigator.languages[0])||navigator.language||"zh").toLowerCase();
