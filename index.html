@@ -352,6 +352,17 @@ iframe.pic{border:1px solid var(--hair);background:var(--card)}
 .chair .role{font-family:var(--serif);font-weight:600;color:var(--ice);font-size:clamp(16px,1.6vw,20px);letter-spacing:.42em;text-indent:.42em}
 .chair .cn{font-family:var(--serif);font-weight:700;color:var(--white);font-size:clamp(22px,2.6vw,32px);letter-spacing:.3em;text-indent:.3em}
 .fin-sign{margin-top:clamp(24px,4vh,40px)}
+
+/* 導覽列：字加大、加描邊底，花再白也看得清 */
+#nav{background:linear-gradient(180deg,rgba(4,18,43,.78),rgba(4,18,43,.4) 70%,rgba(4,18,43,0))}
+.nav-mark{font-weight:700;font-size:clamp(16px,1.5vw,19px);color:var(--white);text-shadow:0 0 6px #04122B,0 0 14px #04122B,0 1px 2px #04122B}
+.nav-links{gap:clamp(8px,1.2vw,14px)}
+.nav-links a{font-weight:700;font-size:clamp(16px,1.45vw,19px);letter-spacing:.14em;color:var(--white);
+  background:rgba(4,18,43,.72);border:1px solid rgba(201,220,240,.6);border-radius:999px;padding:7px 17px;
+  text-shadow:0 1px 3px #04122B;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.nav-links a:hover{background:rgba(14,53,114,.9);border-color:var(--ice);border-bottom-color:var(--ice)}
+.lang-btn{background:rgba(4,18,43,.72);border-color:rgba(201,220,240,.6);color:var(--white);font-size:16px;font-weight:700;padding:7px 16px}
+@media (max-width:640px){.nav-links a{font-size:15px;letter-spacing:.06em;padding:6px 13px}.lang-btn{font-size:15px;padding:6px 13px}}
 </style>
 
 <noscript><style>
@@ -511,7 +522,7 @@ iframe.pic{border:1px solid var(--hair);background:var(--card)}
           <div class="tl-card">
             <div class="tl-time">14:40 – 15:20</div>
             <img class="pic" src="images/flow1.webp" width="1000" height="667" loading="lazy" alt="報到接待桌">
-            <p class="tl-text">校友會員報到（請記得報到場到身份證領取會員證）</p>
+            <p class="tl-text">校友會員報到（請提早報到核對身份領取會員禮）</p>
           </div>
         </article>
 
@@ -529,7 +540,7 @@ iframe.pic{border:1px solid var(--hair);background:var(--card)}
           <div class="tl-card">
             <div class="tl-time">18:00 – 18:30</div>
             <img class="pic" src="images/flow3.webp" width="1000" height="667" loading="lazy" alt="嘉賓迎賓桌">
-            <p class="tl-text">贊助學員 &amp; 師長嘉賓各系報到</p>
+            <p class="tl-text">贊助會員 &amp; 師長來賓及眷屬報到</p>
           </div>
         </article>
 
@@ -538,7 +549,7 @@ iframe.pic{border:1px solid var(--hair);background:var(--card)}
           <div class="tl-card">
             <div class="tl-time">18:30 – 21:00</div>
             <img class="pic" src="images/flow4.webp" width="1000" height="667" loading="lazy" alt="聖誕樹與抽獎滾籠">
-            <p class="tl-text">聖誕聯誼晚餐、抽獎活動、交換禮物（自由參加）</p>
+            <p class="tl-text">聖誕璀璨餐會、抽獎活動、交換禮物（自由參加）</p>
           </div>
         </article>
 
@@ -547,7 +558,7 @@ iframe.pic{border:1px solid var(--hair);background:var(--card)}
           <div class="tl-card">
             <div class="tl-time">21:00 – 21:30</div>
             <img class="pic" src="images/flow5.webp" width="1000" height="667" loading="lazy" alt="黃昏窗前合照剪影">
-            <p class="tl-text">尾聲夕陽（感恩與祝福、拍攝大合照）</p>
+            <p class="tl-text">璀璨尾聲（感恩與祝福、拍攝大合照）</p>
           </div>
         </article>
       </div>
@@ -927,7 +938,7 @@ iframe.pic{border:1px solid var(--hair);background:var(--card)}
     "labels":["Days","Hours","Min","Sec"],
     "venue":["Sunday, December 13, 2026","Fucheng Manfu Wedding Hall, 3F","No. 403, Zhongzheng N. Rd., Yongkang Dist., Tainan City"],
     "#process .sec-title":"Programme",
-    "tl":["Alumni check-in (please collect your member card at check-in)","General Assembly & election of directors and supervisors (please bring ID and personal seal)","Sponsor students & honoured guests check-in by department","Christmas dinner, lucky draw, gift exchange (optional)","Closing sunset (gratitude, blessings & group photo)"],
+    "tl":["Alumni check-in (please arrive early to verify identity and collect your member gift)","General Assembly & election of directors and supervisors (please bring ID and personal seal)","Sponsoring members, honoured guests & family check-in","Radiant Christmas banquet, lucky draw, gift exchange (optional)","Radiant finale (gratitude, blessings & group photo)"],
     ".rsvp-lead":"Scan the QR code to complete the online RSVP form",
     "#rsvp figcaption":"Online RSVP form",
     ".rsvp-note":"Alumni, please scan to register",
