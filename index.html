@@ -140,8 +140,7 @@ section{position:relative;padding:clamp(88px,12vh,148px) clamp(18px,5vw,60px);sc
 .date-row .m{font-family:var(--latin);font-weight:500;color:var(--ice);letter-spacing:.44em;text-indent:.2em;font-size:clamp(14px,1.5vw,20px)}
 .date-row .d{font-family:var(--latin);font-weight:600;color:var(--white);font-size:clamp(40px,5vw,64px);line-height:1;font-variant-numeric:tabular-nums}
 .date-row .t{font-family:var(--sans);color:var(--cold);font-size:clamp(14px,1.5vw,19px);letter-spacing:.18em}
-.date-row .m,.date-row .dd{display:flex;flex-direction:column;align-items:center;gap:4px}
-.date-row .zh{font-style:normal;font-family:var(--serif);color:var(--silver);font-size:clamp(14px,1.45vw,19px);letter-spacing:.3em;text-indent:.3em;white-space:nowrap}
+.zh-date{font-family:var(--serif);font-weight:600;color:var(--white);font-size:clamp(20px,2.3vw,30px);letter-spacing:.3em;text-indent:.3em}
 .sep{width:1px;height:clamp(28px,4.4vw,46px);background:linear-gradient(180deg,rgba(201,220,240,0),var(--silver),rgba(201,220,240,0))}
 .host{font-family:var(--sans);color:var(--silver);font-size:clamp(13px,1.35vw,17px);letter-spacing:.32em;text-indent:.32em}
 .cue{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);color:var(--silver);padding:8px}
@@ -306,7 +305,7 @@ section{position:relative;padding:clamp(88px,12vh,148px) clamp(18px,5vw,60px);sc
   .date-row .m{font-size:12.5px;letter-spacing:.24em;text-indent:.12em}
   .date-row .d{font-size:34px}
   .date-row .t{font-size:13px;letter-spacing:.06em;white-space:nowrap}
-  .date-row .zh{font-size:12.5px;letter-spacing:.14em;text-indent:.14em}
+  .zh-date{font-size:19px;letter-spacing:.2em;text-indent:.2em}
   .sign-name{font-size:17px;letter-spacing:.1em;text-indent:.1em}
   .rsvp-lead{font-size:17px;letter-spacing:.08em;text-indent:.08em}
   .spark.s1{left:2px;top:-16px}
@@ -332,7 +331,7 @@ section{position:relative;padding:clamp(88px,12vh,148px) clamp(18px,5vw,60px);sc
 .lang-btn:hover{color:var(--white);border-color:var(--ice)}
 .sec-title,.theme,.event,.host,.v,.tl-text,.rsvp-lead,.sign-name{text-wrap:balance}
 .nw{white-space:nowrap}
-html[data-lang="en"] .date-row .zh{display:none}
+html[data-lang="en"] .zh-date{display:none}
 html[data-lang="en"] .event,html[data-lang="en"] .theme{letter-spacing:.06em;text-indent:.06em}
 body.is-over .cd,body.is-over #rsvp .qr-frame,body.is-over #rsvp .rsvp-note{display:none}
 body.is-over #countdown .cd-done{display:block}
@@ -405,12 +404,13 @@ body.is-over #countdown .cd-done{display:block}
       <p class="theme rise" style="--d:.3s">【藍白冬日・璀璨相聚】</p>
       <p class="event rise" style="--d:.42s">2026會員大會暨聖誕餐會</p>
       <div class="date-row rise" style="--d:.54s">
-        <span class="m">DECEMBER<i class="zh">十二月</i></span>
+        <span class="m">DECEMBER</span>
         <span class="sep" aria-hidden="true"></span>
-        <span class="dd"><span class="d">13</span><i class="zh">十三日・星期日</i></span>
+        <span class="d">13</span>
         <span class="sep" aria-hidden="true"></span>
         <span class="t">2:40 PM 開始報到</span>
       </div>
+      <p class="zh-date rise" style="--d:.6s">12月13日 星期日</p>
       <p class="host rise" style="--d:.66s">臺南市台南應用科技大學校友會 敬邀</p>
     </div>
     <button class="cue" data-target="#countdown" aria-label="向下捲動至倒數計時">
