@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>邀請卡｜南應大校友會 2026會員大會暨聖誕餐會</title>
+<meta property="og:title" content="誠摯邀請您｜南應大校友會 2026會員大會暨聖誕餐會">
+<meta property="og:description" content="115年12月13日(日)　府城滿福婚宴會館 三樓">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Ma+Shan+Zheng&family=Noto+Sans+TC:wght@400;700&family=Noto+Serif+TC:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="card.css">
+<style>
+html,body{height:100%;margin:0;overflow:hidden}
+body{background:radial-gradient(circle at 20% 12%,rgba(255,255,255,.75),transparent 38%),radial-gradient(circle at 85% 90%,rgba(255,226,236,.8),transparent 42%),linear-gradient(160deg,#A8C6E8 0%,#C4C6EC 55%,#E6CADB 100%);background-attachment:fixed}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script src="card-core.js"></script>
+<script>
+(function(){
+  var name=(new URLSearchParams(location.search).get("n")||"").trim().slice(0,12)||"貴賓";
+  document.title="邀請 "+name+"｜南應大校友會 2026會員大會暨聖誕餐會";
+  var st=document.getElementById("stage");st.innerHTML=TUT.stageHTML(name);
+  function fit(){var w=innerWidth,h=innerHeight,k=Math.min(w/1080,h/1620);
+    st.style.transform="scale("+k+")";st.style.left=Math.max(0,(w-1080*k)/2)+"px";st.style.top=Math.max(0,(h-1620*k)/2)+"px";}
+  addEventListener("resize",fit);fit();
+})();
+</script>
+</body>
+</html>
