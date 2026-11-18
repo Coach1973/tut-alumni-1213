@@ -326,7 +326,18 @@ section{position:relative;padding:clamp(88px,12vh,148px) clamp(18px,5vw,60px);sc
   .tl-flow{display:none}
   #glow{display:none}
 }
+
+/* 語系切換／已結束／標題不留孤字 */
+.lang-btn{font-family:var(--latin);font-weight:600;font-size:14px;letter-spacing:.14em;color:var(--silver);border:1px solid var(--hair);border-radius:999px;padding:6px 14px;white-space:nowrap;transition:color .35s,border-color .35s}
+.lang-btn:hover{color:var(--white);border-color:var(--ice)}
+.sec-title,.theme,.event,.host,.v,.tl-text,.rsvp-lead,.sign-name{text-wrap:balance}
+.nw{white-space:nowrap}
+html[data-lang="en"] .date-row .zh{display:none}
+html[data-lang="en"] .event,html[data-lang="en"] .theme{letter-spacing:.06em;text-indent:.06em}
+body.is-over .cd,body.is-over #rsvp .qr-frame,body.is-over #rsvp .rsvp-note{display:none}
+body.is-over #countdown .cd-done{display:block}
 </style>
+
 <noscript><style>
   #curtain{display:none!important}
   .rise{opacity:1!important;transform:none!important}
@@ -377,6 +388,7 @@ section{position:relative;padding:clamp(88px,12vh,148px) clamp(18px,5vw,60px);sc
     <a href="#process" data-target="#process">活動流程</a>
     <a href="#rsvp" data-target="#rsvp">報名</a>
     <a href="#finale" data-target="#finale">尾聲</a>
+    <button id="btnLang" type="button" class="lang-btn" aria-label="切換語言 Switch language">EN</button>
   </nav>
 </header>
 
@@ -864,5 +876,76 @@ section{position:relative;padding:clamp(88px,12vh,148px) clamp(18px,5vw,60px);sc
   if(mqReduce.addEventListener){ mqReduce.addEventListener("change", onReduceChange); }
 })();
 </script>
+<script>
+(function(){
+  "use strict";
+  var EN={
+    nav:["Invite","Countdown","Date & Venue","Programme","RSVP","Finale"],
+    ".theme":"【Blue & White Winter · A Radiant Gathering】",
+    ".event":"2026 Members' Assembly & Christmas Banquet",
+    ".date-row .t":"Check-in from 2:40 PM",
+    ".host":"Tainan Alumni Association, Tainan University of Technology — cordially invites you",
+    "#countdown .sec-title":"Counting down to our radiant gathering",
+    "labels":["Days","Hours","Min","Sec"],
+    "venue":["Sunday, December 13, 2026","Fucheng Manyuan Wedding Hall, 3F","No. 403, Zhongzheng N. Rd., Yongkang Dist., Tainan City"],
+    "#process .sec-title":"Programme",
+    "tl":["Alumni check-in (please collect your member card at check-in)","General Assembly & election of directors and supervisors (please bring ID and personal seal)","Sponsor students & honoured guests check-in by department","Christmas dinner, lucky draw, gift exchange (optional)","Closing sunset (gratitude, blessings & group photo)"],
+    ".rsvp-lead":"Scan the QR code to complete the online RSVP form",
+    "#rsvp figcaption":"Online RSVP form",
+    ".rsvp-note":"Alumni, please scan to register",
+    ".sign-org":"Tainan Alumni Association, Tainan University of Technology",
+    ".sign-name":"President Hui-Ting Chiu and all directors & supervisors"
+  };
+  var END=new Date("2026-12-14T00:00:00+08:00").getTime();
+  var T0=new Date("2026-12-13T14:40:00+08:00").getTime();
+  var store=new Map(), over=Date.now()>=END, lang="zh";
+  function Q(sel){return Array.prototype.slice.call(document.querySelectorAll(sel));}
+  function put(el,txt){ if(!el) return; if(!store.has(el)) store.set(el,el.textContent); el.textContent=txt; }
+  function restore(){ store.forEach(function(v,el){ el.textContent=v; }); }
+  function tie(){ /* 最後 3 個字綁在一起，不讓最後一行只剩孤字 */
+    Q(".tl-text,.v,.rsvp-lead,.sign-name,.rsvp-note").forEach(function(el){
+      if(el.querySelector(".nw")||el.children.length) return;
+      var t=el.textContent; if(lang!=="zh"||t.length<8) return;
+      el.innerHTML=""; el.appendChild(document.createTextNode(t.slice(0,-3)));
+      var sp=document.createElement("span"); sp.className="nw"; sp.textContent=t.slice(-3); el.appendChild(sp);
+    });
+  }
+  function apply(){
+    restore();
+    Q(".nw").forEach(function(sp){ var el=sp.parentNode; el.textContent=el.textContent; });
+    document.documentElement.setAttribute("data-lang",lang);
+    document.documentElement.lang = lang==="en" ? "en" : "zh-Hant";
+    document.getElementById("btnLang").textContent = lang==="en" ? "中文" : "EN";
+    if(lang==="en"){
+      Q(".nav-links a").forEach(function(a,i){ put(a,EN.nav[i]); });
+      [".theme",".event",".date-row .t",".host","#countdown .sec-title","#process .sec-title",".rsvp-lead","#rsvp figcaption",".rsvp-note",".sign-org",".sign-name"].forEach(function(k){ put(document.querySelector(k),EN[k]); });
+      Q(".cd-label").forEach(function(e,i){ put(e,EN.labels[i]); });
+      Q(".info-cards .v").forEach(function(e,i){ put(e,EN.venue[i]); });
+      Q(".tl-text").forEach(function(e,i){ put(e,EN.tl[i]); });
+      document.title="2026 Members' Assembly & Christmas Banquet | Tainan Alumni Association, Tainan University of Technology";
+    }else{
+      document.title="2026會員大會暨聖誕餐會｜藍白冬日・璀璨相聚｜臺南市台南應用科技大學校友會";
+    }
+    if(over){ document.body.classList.add("is-over");
+      put(document.querySelector("#countdown .sec-title"), lang==="en"?"The gathering has ended":"璀璨相聚已圓滿落幕");
+      put(document.querySelector(".cd-done"), lang==="en"?"Thank you to every alumnus who joined us. See you next time!":"感謝每一位到場的校友，期待下次相聚");
+      put(document.querySelector(".rsvp-lead"), lang==="en"?"Registration is now closed":"報名已結束");
+    }
+    tie();
+  }
+  function detect(){
+    var l=((navigator.languages&&navigator.languages[0])||navigator.language||"zh").toLowerCase();
+    return l.indexOf("zh")===0 ? "zh" : "en";
+  }
+  try{ var sv=localStorage.getItem("tut-lang"); lang = sv||detect(); }catch(e){ lang=detect(); }
+  document.getElementById("btnLang").addEventListener("click",function(){
+    lang = lang==="en" ? "zh" : "en";
+    try{ localStorage.setItem("tut-lang",lang); }catch(e){}
+    apply();
+  });
+  apply();
+})();
+</script>
+
 </body>
 </html>
