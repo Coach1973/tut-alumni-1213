@@ -363,6 +363,17 @@ iframe.pic{border:1px solid var(--hair);background:var(--card)}
 .nav-links a:hover{background:rgba(14,53,114,.9);border-color:var(--ice);border-bottom-color:var(--ice)}
 .lang-btn{background:rgba(4,18,43,.72);border-color:rgba(201,220,240,.6);color:var(--white);font-size:16px;font-weight:700;padding:7px 16px}
 @media (max-width:640px){.nav-links a{font-size:15px;letter-spacing:.06em;padding:6px 13px}.lang-btn{font-size:15px;padding:6px 13px}}
+
+/* 理監事候選人邀請區 */
+#team{background:linear-gradient(180deg,rgba(4,18,43,0),rgba(4,18,43,.5) 12%,rgba(4,18,43,.5) 88%,rgba(4,18,43,0))}
+.tm-sub{margin-top:14px;text-align:center;font:500 20px/1.6 var(--sans);color:var(--silver);letter-spacing:.06em}
+.tm-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(12px,1.6vw,22px)}
+.tm-card{display:block;text-decoration:none;border:1px solid var(--hair);border-radius:14px;overflow:hidden;background:var(--card);transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease}
+.tm-card:hover,.tm-card:focus-visible{transform:translateY(-4px);border-color:var(--ice);box-shadow:0 10px 28px rgba(127,182,232,.28)}
+.tm-card img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}
+.tm-name{display:block;padding:12px 6px 14px;text-align:center;font:700 20px/1.3 var(--serif);color:var(--white);letter-spacing:.12em}
+@media (max-width:1000px){.tm-grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:560px){.tm-grid{grid-template-columns:repeat(2,1fr)}}
 </style>
 
 <noscript><style>
@@ -416,6 +427,7 @@ iframe.pic{border:1px solid var(--hair);background:var(--card)}
     <a href="#countdown" data-target="#countdown">倒數</a>
     <a href="#venue" data-target="#venue">日期地點</a>
     <a href="#process" data-target="#process">活動流程</a>
+    <a href="#team" data-target="#team">團隊邀請</a>
     <a href="#rsvp" data-target="#rsvp">報名</a>
     <a href="#finale" data-target="#finale">尾聲</a>
     <button id="btnLang" type="button" class="lang-btn" aria-label="切換語言 Switch language">EN</button>
@@ -580,6 +592,65 @@ iframe.pic{border:1px solid var(--hair);background:var(--card)}
       </span>
     </div>
   </div>
+
+  <!-- 團隊候選人邀請卡 -->
+  <section id="team">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="script-h rise">Invitations from our team</span>
+        <h2 class="sec-title rise" style="--d:.12s">理監事候選人 誠摯邀請您</h2>
+        <p class="tm-sub rise" style="--d:.2s">點選照片，查看每一位的專屬邀請卡</p>
+      </div>
+      <div class="tm-grid">
+        <a class="tm-card rise" style="--d:0.05s" href="cards/m19.html" aria-label="楊孟薰 的邀請卡">
+          <img src="cards/m19-photo.jpg" width="675" height="900" loading="lazy" alt="楊孟薰">
+          <span class="tm-name">楊孟薰</span>
+        </a>
+        <a class="tm-card rise" style="--d:0.12s" href="cards/m20.html" aria-label="陳佩君 的邀請卡">
+          <img src="cards/m20-photo.jpg" width="675" height="900" loading="lazy" alt="陳佩君">
+          <span class="tm-name">陳佩君</span>
+        </a>
+        <a class="tm-card rise" style="--d:0.19s" href="cards/m21.html" aria-label="謝念均 的邀請卡">
+          <img src="cards/m21-photo.jpg" width="675" height="900" loading="lazy" alt="謝念均">
+          <span class="tm-name">謝念均</span>
+        </a>
+        <a class="tm-card rise" style="--d:0.26s" href="cards/m24.html" aria-label="劉上維 的邀請卡">
+          <img src="cards/m24-photo.jpg" width="675" height="900" loading="lazy" alt="劉上維">
+          <span class="tm-name">劉上維</span>
+        </a>
+        <a class="tm-card rise" style="--d:0.33s" href="cards/m25.html" aria-label="邱鈺涵 的邀請卡">
+          <img src="cards/m25-photo.jpg" width="675" height="900" loading="lazy" alt="邱鈺涵">
+          <span class="tm-name">邱鈺涵</span>
+        </a>
+        <a class="tm-card rise" style="--d:0.40s" href="cards/m27.html" aria-label="曾智美 的邀請卡">
+          <img src="cards/m27-photo.jpg" width="675" height="900" loading="lazy" alt="曾智美">
+          <span class="tm-name">曾智美</span>
+        </a>
+        <a class="tm-card rise" style="--d:0.05s" href="cards/m29.html" aria-label="潘皓瑋 的邀請卡">
+          <img src="cards/m29-photo.jpg" width="675" height="900" loading="lazy" alt="潘皓瑋">
+          <span class="tm-name">潘皓瑋</span>
+        </a>
+        <a class="tm-card rise" style="--d:0.12s" href="cards/m31.html" aria-label="林惠雯 的邀請卡">
+          <img src="cards/m31-photo.jpg" width="675" height="900" loading="lazy" alt="林惠雯">
+          <span class="tm-name">林惠雯</span>
+        </a>
+        <a class="tm-card rise" style="--d:0.19s" href="cards/m32.html" aria-label="彭韻錚 的邀請卡">
+          <img src="cards/m32-photo.jpg" width="675" height="900" loading="lazy" alt="彭韻錚">
+          <span class="tm-name">彭韻錚</span>
+        </a>
+        <a class="tm-card rise" style="--d:0.26s" href="cards/m37.html" aria-label="楊志芳 的邀請卡">
+          <img src="cards/m37-photo.jpg" width="675" height="900" loading="lazy" alt="楊志芳">
+          <span class="tm-name">楊志芳</span>
+        </a>
+        <a class="tm-card rise" style="--d:0.33s" href="cards/m38.html" aria-label="吳泰良 的邀請卡">
+          <img src="cards/m38-photo.jpg" width="675" height="900" loading="lazy" alt="吳泰良">
+          <span class="tm-name">吳泰良</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider" aria-hidden="true"><span class="dv-line l"></span><span class="dv-dot"></span><svg class="dv-flake"><use href="#flake"/></svg><span class="dv-dot"></span><span class="dv-line r"></span></div>
 
   <!-- 6 報名 -->
   <section id="rsvp">
