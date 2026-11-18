@@ -9,37 +9,51 @@
 <meta property="og:image" content="https://event.bymyway.com/curated/tut-alumni-1213/cards/name-wu-dashu.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Ma+Shan+Zheng&family=Noto+Sans+TC:wght@400;700&family=Noto+Serif+TC:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#2A5784;--deep:#1F4670;--soft:#5E8FBF;--mist:#8DB4D9;
+:root{--deep:#1F4670;--ink:#2A5784;--soft:#5E8FBF;--mist:#9CBDDE;--gold:#B8924F;--rose:#F1C4CF;--rosed:#A8475F;--lav:#CFC9EA;
  --serif:"Noto Serif TC","Songti TC",serif;--sans:"Noto Sans TC","PingFang TC",sans-serif;--brush:"Ma Shan Zheng","Kaiti TC","STKaiti",serif;--latin:"Cormorant Garamond",serif}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;background:#EAF3FB;overflow:hidden}
-#stage{position:absolute;left:0;top:0;width:1080px;height:1620px;transform-origin:0 0;overflow:hidden;text-align:center;color:var(--ink);
- background:url("../images/bg-kv2.jpg") center/cover no-repeat,#EAF3FB}
+html,body{height:100%;background:#B9CDEA;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1620px;transform-origin:0 0;overflow:hidden;text-align:center;
+ background:radial-gradient(circle at 20% 12%,rgba(255,255,255,.75),transparent 38%),radial-gradient(circle at 85% 90%,rgba(255,226,236,.8),transparent 42%),linear-gradient(160deg,#A8C6E8 0%,#C4C6EC 55%,#E6CADB 100%)}
+.card{position:absolute;left:70px;top:70px;width:940px;height:1480px;border-radius:34px;overflow:hidden;
+ background:linear-gradient(180deg,rgba(255,255,255,0) 40%,rgba(255,232,238,.55) 100%),radial-gradient(circle at 80% 8%,rgba(207,201,234,.55),transparent 40%),url("../images/bg-kv2.jpg") center/cover no-repeat,#F4F8FC;
+ box-shadow:0 34px 80px rgba(34,64,112,.38),0 0 0 6px rgba(255,255,255,.85),0 0 0 7px rgba(184,146,79,.55)}
+.card::after{content:"";position:absolute;inset:22px;border:2px solid rgba(184,146,79,.7);border-radius:22px;pointer-events:none}
 .abs{position:absolute;left:0;width:1080px}
-.title{top:215px;font-family:var(--serif);font-weight:900;font-size:116px;letter-spacing:.08em;text-indent:.08em;color:var(--deep)}
-.event{top:385px;font-family:var(--serif);font-weight:700;font-size:50px;letter-spacing:.14em;text-indent:.14em;color:var(--ink)}
-.inv{top:590px;font-family:var(--serif);font-weight:700;font-size:42px;letter-spacing:.5em;text-indent:.5em;color:var(--soft)}
-.rule{top:670px;height:2px;left:240px;width:600px;background:linear-gradient(90deg,transparent,var(--mist),transparent)}
-.name{top:700px;height:340px;display:flex;align-items:center;justify-content:center;font-family:var(--brush);color:var(--deep);line-height:1;white-space:nowrap;
- text-shadow:0 0 30px rgba(255,255,255,.9),0 4px 18px rgba(94,143,191,.28)}
-.under{top:1040px;left:200px;width:680px;height:4px;border-radius:4px;background:linear-gradient(90deg,transparent,var(--mist),var(--soft),var(--mist),transparent)}
-.dt{top:1085px;font-family:var(--serif);font-weight:900;font-size:50px;letter-spacing:.12em;text-indent:.12em;color:var(--deep)}
-.tm{top:1160px;font-family:var(--serif);font-weight:700;font-size:31px;letter-spacing:.1em;text-indent:.1em;color:var(--ink);line-height:1.5}
-.pl{top:1310px;font-family:var(--serif);font-weight:900;font-size:44px;letter-spacing:.1em;text-indent:.1em;color:var(--deep)}
-.ad{top:1372px;font-family:var(--sans);font-size:30px;letter-spacing:.1em;text-indent:.1em;color:var(--ink)}
-.bye{top:1452px;font-family:var(--serif);font-weight:700;font-size:38px;letter-spacing:.5em;text-indent:.5em;color:var(--soft)}
+.en{top:158px;font-family:var(--latin);font-weight:600;font-size:21px;letter-spacing:.24em;text-indent:.24em;color:var(--gold)}
+.title{top:205px;font-family:var(--serif);font-weight:900;font-size:112px;letter-spacing:.08em;text-indent:.08em;color:var(--deep);text-shadow:0 3px 0 rgba(255,255,255,.8)}
+.event{top:372px;font-family:var(--serif);font-weight:700;font-size:48px;letter-spacing:.14em;text-indent:.14em;color:var(--ink)}
+.orn{top:480px;font-size:30px;letter-spacing:.9em;text-indent:.9em;color:var(--gold)}
+.pill{top:552px;left:330px;width:420px;height:66px;border-radius:33px;background:linear-gradient(90deg,#F4CFD8,#EAB9C8);color:var(--rosed);
+ font-family:var(--serif);font-weight:700;font-size:34px;letter-spacing:.4em;text-indent:.4em;line-height:66px;box-shadow:0 8px 22px rgba(168,71,95,.22)}
+.wash{top:640px;left:150px;width:780px;height:300px;background:radial-gradient(ellipse at center,rgba(244,196,210,.55),rgba(207,201,234,.28) 55%,transparent 72%)}
+.name{top:650px;height:280px;display:flex;align-items:center;justify-content:center;font-family:var(--brush);color:var(--deep);line-height:1;white-space:nowrap;
+ text-shadow:0 0 24px rgba(255,255,255,.95),0 3px 10px rgba(94,143,191,.3)}
+.under{top:936px;left:250px;width:580px;height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.panel{top:1000px;left:170px;width:740px;height:340px;border-radius:24px;background:rgba(255,255,255,.66);border:2px solid rgba(184,146,79,.55);box-shadow:0 12px 34px rgba(60,100,160,.16)}
+.dt{top:1030px;font-family:var(--serif);font-weight:900;font-size:48px;letter-spacing:.12em;text-indent:.12em;color:var(--deep)}
+.tm{top:1105px;font-family:var(--serif);font-weight:700;font-size:30px;letter-spacing:.1em;text-indent:.1em;color:var(--ink);line-height:1.5}
+.sep{top:1205px;left:340px;width:400px;height:2px;background:linear-gradient(90deg,transparent,var(--mist),transparent)}
+.pl{top:1228px;font-family:var(--serif);font-weight:900;font-size:42px;letter-spacing:.1em;text-indent:.1em;color:var(--deep)}
+.ad{top:1288px;font-family:var(--sans);font-size:28px;letter-spacing:.1em;text-indent:.1em;color:var(--ink)}
+.bye{top:1410px;font-family:var(--serif);font-weight:700;font-size:38px;letter-spacing:.5em;text-indent:.5em;color:var(--rosed)}
 </style>
 </head>
 <body>
 <div id="stage">
+  <div class="card"></div>
+  <p class="abs en">ANNUAL MEETING &amp; CHRISTMAS</p>
   <h1 class="abs title">南應大校友會</h1>
   <p class="abs event">2026 會員大會暨聖誕餐會</p>
-  <p class="abs inv">誠摯邀請尊榮校友</p>
-  <div class="abs rule"></div>
-  <div class="abs name" style="font-size:300px">吳大樹</div>
+  <p class="abs orn">❄ ✦ ❄</p>
+  <div class="abs pill">誠摯邀請尊榮校友</div>
+  <div class="abs wash"></div>
+  <div class="abs name" style="font-size:190px">吳大樹</div>
   <div class="abs under"></div>
+  <div class="abs panel"></div>
   <p class="abs dt">115年12月13日(日)</p>
   <p class="abs tm" style="left:260px;width:560px">下午 2:40 起報到<br>晚上 6:30 聖誕璀璨餐會</p>
+  <div class="abs sep"></div>
   <p class="abs pl">府城滿福婚宴會館 三樓</p>
   <p class="abs ad">臺南市永康區中正北路 403 號</p>
   <p class="abs bye">期待您的蒞臨</p>
