@@ -14,7 +14,7 @@ Asset map:
   [@bgm_winter] mp3 -> <audio id="bgm" loop preload="none">；預設關閉、點擊淡入至 volume .35、再點淡出暫停；不自動播放
 Palette: --night #04122B / --blue #0A2A5E / --ice #7FB6E8 / --white #FFFFFF / --cold #EAF3FF / --silver #C9DCF0 / --card #0E3572（全給定）；--hair rgba(201,220,240,.28) 髮絲線（chosen, brief 未給髮絲 hex）；漸層僅在夜藍→主藍→冰藍間
 Typography: 中文標題 --serif "Noto Serif TC","Songti TC","PMingLiU",serif；中文內文 --sans "Noto Sans TC","PingFung TC","Microsoft JhengHei",sans-serif；英文花體 --script "Great Vibes","Snell Roundhand","Cormorant Garamond",cursive（Christmas Party / Activity process / 跑馬燈 / 尾聲句）；英文小標與數字 --latin "Cormorant Garamond","Inter",sans-serif 大字距；Google Fonts <link> 增強（Noto Serif TC / Noto Sans TC / Cormorant Garamond / Great Vibes），每層皆帶本地兜底棧
-Content map: Hero -> .eyebrow「YOU ARE INVITED TO」/.script-title「Christmas Party」/.theme「【藍白冬日・璀璨相聚】」/.event「2026會員大會暨聖誕餐會」/.date-row「DECEMBER」「13」「2:40 PM 開始報到」/.host「臺南市台南應用科技大學校友會 敬邀」；倒數 -> h2「距離璀璨相聚還有」+ 標籤「天時分秒」+ 逾期句「今天就是活動日」；日期地點 -> 三卡「115年12月13日(日)」「府城滿園婚宴會館 三樓」「臺南市永康區中正北路 403 號」；流程 -> 「Activity process」「活動流程」+ 五時段卡（含括號備註逐字）；報名 -> 引導句「掃描 QR code，填寫線上報名表」+ 圖下標「線上報名表單」+ 提醒「校友們請掃碼報名」；跑馬燈/尾聲 -> 「～ We look forward to your arrival ～」；署名 -> 「臺南市台南應用科技大學校友會」「理事長 邱慧婷 暨全體理監事 敬邀」；title 如 brief 逐字
+Content map: Hero -> .eyebrow「YOU ARE INVITED TO」/.script-title「Christmas Party」/.theme「【藍白冬日・璀璨相聚】」/.event「2026會員大會暨聖誕餐會」/.date-row「DECEMBER」「13」「2:40 PM 開始報到」/.host「臺南市台南應用科技大學校友會 敬邀」；倒數 -> h2「距離璀璨相聚還有」+ 標籤「天時分秒」+ 逾期句「今天就是活動日」；日期地點 -> 三卡「115年12月13日(日)」「府城滿福婚宴會館 三樓」「臺南市永康區中正北路 403 號」；流程 -> 「Activity process」「活動流程」+ 五時段卡（含括號備註逐字）；報名 -> 引導句「掃描 QR code，填寫線上報名表」+ 圖下標「線上報名表單」+ 提醒「校友們請掃碼報名」；跑馬燈/尾聲 -> 「～ We look forward to your arrival ～」；署名 -> 「臺南市台南應用科技大學校友會」「理事長 邱惠婷 暨全體理監事 敬邀」；title 如 brief 逐字
 Assumptions: 髮絲線 hex、卡片圓角 14px、區塊 padding、雪量 120–180/60、音樂淡入淡出 0.6s、簾幕 1.6s 後揭開（揭開動畫約 1.1s）、導覽列高約 64px、DATE/VENUE/ADDRESS 為結構性微標籤（非活動事實）——皆 brief 未指定處的最樸素選擇
 QA risks: QR sprite 百分比是否裁切（預覽目視四邊留白）；375px 下導覽列與日期列不溢出不重疊；無 JS 時簾幕/顯影不擋內容（noscript + reduced-motion 雙保險）；里程表數字帶高度與 % 位移對齊
 -->
@@ -236,14 +236,12 @@ section{position:relative;padding:clamp(88px,12vh,148px) clamp(18px,5vw,60px);sc
 #rsvp{background:linear-gradient(180deg,rgba(10,42,94,0),rgba(10,42,94,.42) 20%,rgba(10,42,94,.42) 80%,rgba(10,42,94,0));text-align:center}
 .rsvp-lead{font-family:var(--serif);font-weight:600;color:var(--white);
   font-size:clamp(19px,2.2vw,28px);letter-spacing:.2em;text-indent:.2em}
-.qr-frame{display:inline-flex;flex-direction:column;align-items:center;margin-top:clamp(28px,5vh,46px)}
-.qr-card{background:var(--white);border:1px solid var(--silver);border-radius:18px;padding:14px;
-  box-shadow:0 0 0 6px rgba(201,220,240,.14),0 0 46px rgba(127,182,232,.3);
+.qr-frame{display:flex;flex-direction:column;align-items:center;margin:clamp(28px,5vh,46px) auto 0}
+.qr-card{display:block;background:var(--white);border-radius:12px;padding:8px;line-height:0;
+  box-shadow:0 8px 30px rgba(4,18,43,.5),0 0 28px rgba(127,182,232,.25);
   transition:box-shadow .5s ease,transform .5s ease}
-.qr-card:hover{box-shadow:0 0 0 6px rgba(201,220,240,.22),0 0 78px rgba(127,182,232,.55);transform:translateY(-3px)}
-.qr-sprite{width:clamp(168px,24vw,236px);aspect-ratio:1/1;
-  background:url("https://assets-persist.lovart.ai/img/0868cdc8d95347ddb7d14559aa81b62c/8b422b18f04d000580c63c389eccb9c476513048.png") no-repeat;
-  background-size:869.57% auto;background-position:40.23% 82.99%}
+.qr-card:hover{box-shadow:0 10px 36px rgba(4,18,43,.55),0 0 44px rgba(127,182,232,.5);transform:translateY(-3px)}
+.qr-img{display:block;width:clamp(170px,22vw,210px);height:auto;border-radius:6px}
 .qr-frame figcaption{margin-top:18px;font-family:var(--sans);color:var(--silver);
   font-size:15px;letter-spacing:.4em;text-indent:.4em}
 .rsvp-note{margin-top:clamp(20px,3.4vh,30px);font-family:var(--sans);color:var(--cold);
@@ -350,7 +348,7 @@ iframe.pic{border:1px solid var(--hair);background:var(--card)}
 .tl-card{flex-wrap:wrap}
 .tl-card .pic{flex:0 0 100%;order:-1;margin-bottom:6px}
 .chair{display:flex;flex-direction:column;align-items:center;gap:16px;margin-top:clamp(40px,7vh,72px)}
-.chair img{width:clamp(150px,18vw,210px);aspect-ratio:1/1;object-fit:cover;object-position:50% 22%;border-radius:50%;border:2px solid var(--silver);box-shadow:0 0 0 7px rgba(127,182,232,.16),0 0 50px rgba(127,182,232,.5)}
+.chair img{width:clamp(180px,22vw,240px);height:auto;aspect-ratio:478/571;object-fit:cover;border-radius:6px;border:1px solid var(--silver);padding:7px;background:rgba(234,243,255,.08);box-shadow:0 14px 40px rgba(4,18,43,.55)}
 .chair .role{font-family:var(--serif);font-weight:600;color:var(--ice);font-size:clamp(16px,1.6vw,20px);letter-spacing:.42em;text-indent:.42em}
 .chair .cn{font-family:var(--serif);font-weight:700;color:var(--white);font-size:clamp(22px,2.6vw,32px);letter-spacing:.3em;text-indent:.3em}
 .fin-sign{margin-top:clamp(24px,4vh,40px)}
@@ -483,14 +481,14 @@ iframe.pic{border:1px solid var(--hair);background:var(--card)}
           <svg class="flake-sm" aria-hidden="true"><use href="#flake"/></svg>
           <img class="pic" src="images/venue.webp" width="1000" height="667" loading="lazy" alt="藍白冬日風格的婚宴會場">
           <span class="k">VENUE</span>
-          <p class="v"><span class="nw">府城滿園婚宴會館</span> <span class="nw">三樓</span></p>
+          <p class="v"><span class="nw">府城滿福婚宴會館</span> <span class="nw">三樓</span></p>
         </div>
         <div class="card rise" style="--d:.29s">
           <svg class="flake-sm" aria-hidden="true"><use href="#flake"/></svg>
-          <iframe class="pic map" title="會場地圖" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=%E5%BA%9C%E5%9F%8E%E6%BB%BF%E5%9C%92%E5%A9%9A%E5%AE%B4%E6%9C%83%E9%A4%A8+%E8%87%BA%E5%8D%97%E5%B8%82%E6%B0%B8%E5%BA%B7%E5%8D%80%E4%B8%AD%E6%AD%A3%E5%8C%97%E8%B7%AF403%E8%99%9F&amp;output=embed"></iframe>
+          <iframe class="pic map" title="會場地圖" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=%E5%BA%9C%E5%9F%8E%E6%BB%BF%E7%A6%8F%E5%A9%9A%E5%AE%B4%E6%9C%83%E9%A4%A8+%E8%87%BA%E5%8D%97%E5%B8%82%E6%B0%B8%E5%BA%B7%E5%8D%80%E4%B8%AD%E6%AD%A3%E5%8C%97%E8%B7%AF403%E8%99%9F&amp;output=embed"></iframe>
           <span class="k">ADDRESS</span>
           <p class="v addr">臺南市永康區中正北路 403 號</p>
-          <a class="map-btn" id="mapBtn" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E5%BA%9C%E5%9F%8E%E6%BB%BF%E5%9C%92%E5%A9%9A%E5%AE%B4%E6%9C%83%E9%A4%A8+%E8%87%BA%E5%8D%97%E5%B8%82%E6%B0%B8%E5%BA%B7%E5%8D%80%E4%B8%AD%E6%AD%A3%E5%8C%97%E8%B7%AF403%E8%99%9F" target="_blank" rel="noopener">查看路線・Google Maps</a>
+          <a class="map-btn" id="mapBtn" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E5%BA%9C%E5%9F%8E%E6%BB%BF%E7%A6%8F%E5%A9%9A%E5%AE%B4%E6%9C%83%E9%A4%A8+%E8%87%BA%E5%8D%97%E5%B8%82%E6%B0%B8%E5%BA%B7%E5%8D%80%E4%B8%AD%E6%AD%A3%E5%8C%97%E8%B7%AF403%E8%99%9F" target="_blank" rel="noopener">查看路線・Google Maps</a>
         </div>
       </div>
     </div>
@@ -577,9 +575,9 @@ iframe.pic{border:1px solid var(--hair);background:var(--card)}
     <div class="wrap">
       <p class="rsvp-lead rise">掃描 QR code，填寫線上報名表</p>
       <figure class="qr-frame rise" style="--d:.14s">
-        <div class="qr-card">
-          <div class="qr-sprite" role="img" aria-label="線上報名表單 QR code"></div>
-        </div>
+        <a class="qr-card" href="https://forms.gle/C8eiAmpZoKMFjbJm6" target="_blank" rel="noopener" aria-label="線上報名表單 QR code，點擊也可直接開啟">
+          <img class="qr-img" src="images/qr.png" width="366" height="368" alt="線上報名表單 QR code">
+        </a>
         <figcaption>線上報名表單</figcaption>
       </figure>
       <p class="rsvp-note rise" style="--d:.26s">校友們請掃碼報名</p>
@@ -600,12 +598,12 @@ iframe.pic{border:1px solid var(--hair);background:var(--card)}
       </p>
       <svg class="fin-flake" aria-hidden="true"><use href="#flake"/></svg>
       <figure class="chair rise">
-        <img src="images/chair.jpg" width="420" height="420" loading="lazy" alt="理事長 邱慧婷">
-        <figcaption><span class="role" id="chairRole">理事長</span><br><span class="cn" id="chairName">邱慧婷</span></figcaption>
+        <img src="images/chair.jpg" width="478" height="571" loading="lazy" alt="理事長 邱惠婷">
+        <figcaption><span class="role" id="chairRole">理事長</span><br><span class="cn" id="chairName">邱惠婷</span></figcaption>
       </figure>
       <div class="fin-sign">
         <p class="sign-org rise" style="--d:.14s">臺南市台南應用科技大學校友會</p>
-        <p class="sign-name rise" style="--d:.26s">理事長 邱慧婷 暨全體理監事 敬邀</p>
+        <p class="sign-name rise" style="--d:.26s">理事長 邱惠婷 暨全體理監事 敬邀</p>
       </div>
     </div>
   </section>
@@ -927,7 +925,7 @@ iframe.pic{border:1px solid var(--hair);background:var(--card)}
     ".host":"Tainan Alumni Association, Tainan University of Technology — cordially invites you",
     "#countdown .sec-title":"Counting down to our radiant gathering",
     "labels":["Days","Hours","Min","Sec"],
-    "venue":["Sunday, December 13, 2026","Fucheng Manyuan Wedding Hall, 3F","No. 403, Zhongzheng N. Rd., Yongkang Dist., Tainan City"],
+    "venue":["Sunday, December 13, 2026","Fucheng Manfu Wedding Hall, 3F","No. 403, Zhongzheng N. Rd., Yongkang Dist., Tainan City"],
     "#process .sec-title":"Programme",
     "tl":["Alumni check-in (please collect your member card at check-in)","General Assembly & election of directors and supervisors (please bring ID and personal seal)","Sponsor students & honoured guests check-in by department","Christmas dinner, lucky draw, gift exchange (optional)","Closing sunset (gratitude, blessings & group photo)"],
     ".rsvp-lead":"Scan the QR code to complete the online RSVP form",
